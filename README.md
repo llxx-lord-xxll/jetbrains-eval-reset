@@ -1,43 +1,73 @@
-# The script resets JetBrains products trial period but keeps settings, logs and cache
+# JetBrains Trial Evaluation Reset for macOS
 
-Supports: Intellij IDEA, WebStorm, DataGrip, PhpStorm, CLion, PyCharm, RubyMine, GoLand and Rider
+A comprehensive script to reset the trial evaluation period for all major JetBrains IDEs on macOS, while safely preserving your personalized settings, logs, and caches.
 
-Please use it in study purpose only
+**Disclaimer:** This tool is intended for educational and study purposes only. 
 
-## Usage
-### Manually
+---
 
-- Close all JetBrains applications
-- For first time only:
-```shell script
-chmod +x runme.sh
-```
-- Run script:
-```shell script
-./runme.sh
-```
-- Reboot
+## 🚀 Supported Products
 
+This script automatically detects and resets the trial period for the following JetBrains applications:
+- IntelliJ IDEA
+- WebStorm
+- DataGrip
+- PhpStorm
+- CLion
+- PyCharm
+- GoLand
+- RubyMine
+- Rider
+- RustRover
 
-### Experimental: Reset evaluation automatically using launchd agent
+## ⚙️ Installation & Usage
 
-- Load job into launchctl:
-```shell script
+You can use this tool either manually (run when needed) or set it up as an automated background service. 
+
+### Option 1: Manual Run
+Execute the script whenever your trial expires.
+1. Close all active JetBrains applications.
+2. Make the script executable (only required once):
+   ```bash
+   chmod +x runme.sh
+   ```
+3. Run the script:
+   ```bash
+   ./runme.sh
+   ```
+4. Restart your IDE.
+
+### Option 2: Automated Background Agent (Experimental)
+Automatically handles closing the IDEs, resetting the trial evaluation, and flushing preference caches on the first day of every month using macOS `launchctl`.
+
+**To setup the automated agent:**
+```bash
 chmod +x runme.sh
 ./runme.sh --prepare-env
 ```
 
-- Unload job:
-```shell script
-launchctl unload ~/Library/LaunchAgents/com.jetbrains.reset.plist 
+**To remove the automated agent:**
+```bash
+launchctl unload ~/Library/LaunchAgents/com.jetbrains.reset.plist
+rm ~/Library/LaunchAgents/com.jetbrains.reset.plist
 ```
 
-Every first day of each month the job will:
-- Close all Intellij applications
-- Reset evaluation
-- Flush preference cache
+---
 
+## 🛠 How It Works
+When executed, the script performs the following operations:
+1. Locates the settings directories for each supported IDE in `~/Library/Application Support/JetBrains/`.
+2. Removes specific evaluation key files (`*.key`, `*.license`, `*.token`).
+3. Cleans up `evlsprt` parameters in your `options/other.xml` without breaking your config.
+4. Removes legacy Java preference plists created by JetBrains in `~/Library/Preferences/`.
+5. Flushes the macOS preference cache using `killall cfprefsd`.
 
-## Credits
+---
 
-Special thanks to the original authors and contributors. Credits for modifications and script enhancements go to the current user.
+## ✨ Credits
+Special thanks to the original authors and contributors who made this script possible. 
+
+**Modifications & Enhancements by Arifuzzaman Pranto**
+- **Website:** [pranto.me](https://pranto.me)
+- **GitHub:** [@llxx-lord-xxll](https://github.com/llxx-lord-xxll)
+- **LinkedIn:** [Arifuzzaman Pranto](https://www.linkedin.com/in/apranto/)
